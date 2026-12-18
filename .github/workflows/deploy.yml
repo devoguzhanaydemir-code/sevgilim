@@ -20,9 +20,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # Oyunlar: games/<ad>/ -> /oyunlar/<ad-tireli>/
+      - name: Sahil Kasabası
+        working-directory: games/sahil_kasabasi
+        run: |
+          flutter pub get
+          flutter test
+          flutter build web --release --base-href "/${{ github.event.repository.name }}/oyunlar/sahil-kasabasi/"
+
+      - name: Siteyi birleştir
+        run: |
+          mkdir -p site
+          cp -r static/. site/
+          mkdir -p site/oyunlar
+          cp -r games/sahil_kasabasi/build/web site/oyunlar/sahil-kasabasi
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: static
+          path: site
 
   deploy:
     needs: build

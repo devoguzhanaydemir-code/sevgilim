@@ -1,0 +1,37 @@
+/// Flutter arayüzündeki boyutlar, yazı puntoları, boşluklar.
+class UiConfig {
+  UiConfig._();
+
+  static const double maxContentWidth = 520;
+  static const double boardPadding = 8;
+
+  // Panel ve buton
+  static const double panelRadius = 16;
+  static const double pillRadius = 999;
+  static const double buttonGlowBlur = 14;
+  static const double buttonGlowY = 4;
+
+  // Yazı puntoları
+  static const double titleFont = 20;
+  static const double screenTitleFont = 22;
+  static const double bodyFont = 15;
+  static const double buttonFont = 14;
+  static const double buttonFontCompact = 12;
+  static const double smallFont = 12;
+  static const double hintFont = 13;
+  static const double cardTitleFont = 16;
+  static const double bannerFont = 18;
+
+  // İkonlar
+  static const double counterIcon = 18;
+  static const double orderItemIcon = 34;
+  static const double rewardIcon = 13;
+  static const double buttonIcon = 14;
+  static const double infoIcon = 36;
+  static const double stepStar = 16;
+  static const double buildingPicture = 64;
+  static const double waterTileScale = 4;
+
+  // Bölümler
+  static const double infoBarHeight = 40;
+}

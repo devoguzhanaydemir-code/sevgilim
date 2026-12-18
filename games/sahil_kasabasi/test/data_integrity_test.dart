@@ -1,0 +1,73 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sahil_kasabasi/assets.dart';
+import 'package:sahil_kasabasi/config/game_config.dart';
+import 'package:sahil_kasabasi/levels/items.dart';
+import 'package:sahil_kasabasi/levels/start_board.dart';
+import 'package:sahil_kasabasi/levels/town.dart';
+
+/// levels/ altındaki veri dosyalarında yazım hatası ya da eksik asset
+/// oyun açılmadan burada yakalanır.
+void main() {
+  test('kimlikler benzersiz', () {
+    expect(itemChains.map((c) => c.id).toSet().length, itemChains.length);
+    expect(generatorDefs.map((g) => g.id).toSet().length, generatorDefs.length);
+    expect(buildings.map((b) => b.id).toSet().length, buildings.length);
+  });
+
+  test('zincir kimliğinde ayraç yok, üretici zinciri var', () {
+    for (final c in itemChains) {
+      expect(c.id.contains('_'), isFalse, reason: c.id);
+      expect(c.levelNames, isNotEmpty, reason: c.id);
+    }
+    for (final g in generatorDefs) {
+      expect(chainById(g.chainId), isNotNull, reason: g.id);
+      expect(g.weights, isNotEmpty, reason: g.id);
+      expect(g.weights.every((w) => w >= 0), isTrue, reason: g.id);
+    }
+  });
+
+  test('yapıların açtığı üretici tanımlı ve bedeller pozitif', () {
+    for (final b in buildings) {
+      expect(b.stepCosts, isNotEmpty, reason: b.id);
+      expect(b.stepCosts.every((c) => c > 0), isTrue, reason: b.id);
+      if (b.unlocksGenerator != null) {
+        expect(generatorById(b.unlocksGenerator!), isNotNull, reason: b.id);
+      }
+    }
+  });
+
+  test('başlangıç tahtası geçerli ve çakışmasız', () {
+    final used = <int>{};
+    for (final p in startBoard) {
+      expect(p.col, inInclusiveRange(0, GameConfig.boardCols - 1));
+      expect(p.row, inInclusiveRange(0, GameConfig.boardRows - 1));
+      expect(used.add(p.row * GameConfig.boardCols + p.col), isTrue);
+      if (p.generatorId != null) {
+        expect(generatorById(p.generatorId!), isNotNull);
+      } else {
+        final chain = chainById(p.chainId!);
+        expect(chain, isNotNull);
+        expect(p.level, inInclusiveRange(1, chain!.maxLevel));
+      }
+    }
+  });
+
+  test('her görsel ve ses dosyası mevcut', () {
+    for (final path in Assets.allImages) {
+      expect(
+        File('${Assets.imagesRoot}$path').existsSync(),
+        isTrue,
+        reason: path,
+      );
+    }
+    for (final s in Assets.allSounds) {
+      expect(File('${Assets.audioRoot}$s').existsSync(), isTrue, reason: s);
+    }
+  });
+
+  test('müşteri sayısı aktif siparişten fazla', () {
+    expect(customerNames.length, greaterThan(GameConfig.activeOrderCount));
+  });
+}
