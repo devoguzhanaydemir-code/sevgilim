@@ -1,64 +1,65 @@
 import 'package:flutter/painting.dart';
 
-/// Tüm renkler ve gradyanlar. Sitedeki tasarım sistemiyle aynı:
-/// koyu nötr (zinc) + tek vurgu (amber). Bkz. static/css/site.css :root.
+/// Tüm renkler: "gündüz sahili" teması. Sitedeki static/css/site.css
+/// :root değişkenleriyle aynı değerler.
 class Palette {
   Palette._();
 
   // Temel tonlar (site.css ile birebir)
-  static const _zinc950 = Color(0xFF09090B);
-  static const _zinc900 = Color(0xFF18181B);
-  static const _zinc850 = Color(0xFF1F1F23);
-  static const _zinc800 = Color(0xFF27272A);
-  static const _zinc700 = Color(0xFF3F3F46);
-  static const _zinc400 = Color(0xFFA1A1AA);
-  static const _zinc50 = Color(0xFFFAFAFA);
-  static const _amber = Color(0xFFF59E0B);
-  static const _amberLight = Color(0xFFFDE68A);
-  static const _amberDark = Color(0xFFB45309);
-  static const _amberInk = Color(0xFF1C1205);
+  static const _sky50 = Color(0xFFF3F7FA); // --bg
+  static const _white = Color(0xFFFFFFFF); // --surface
+  static const _mist = Color(0xFFEEF3F7); // --surface-2
+  static const _line = Color(0xFFD9E2EA); // --border
+  static const _ink = Color(0xFF0F1B2D); // --text
+  static const _slate = Color(0xFF5A6B7F); // --text-2
+  static const _sea = Color(0xFF0E7490); // --accent
+  static const _seaLight = Color(0xFF0EA5C6); // --accent-2
+  static const _seaSoft = Color(0xFFE3F4F8); // --accent-soft
+  static const _sandLight = Color(0xFFFDF3DC);
+  static const _sand = Color(0xFFF2DDA8);
+  static const _sandDark = Color(0xFFE0BD72);
 
-  // Zemin ve yazı
-  static const bg = _zinc950;
-  static const bg2 = _zinc950;
-  static const text = _zinc50;
-  static const muted = _zinc400;
-  static const goldLight = _amber;
-  static const goldDark = _amberInk;
-  static const goldGlow = Color(0x40F59E0B);
-  static const border = _zinc800;
-  static const borderActive = _amber;
-  static const panelTop = _zinc900;
-  static const panelBottom = _zinc900;
+  // Zemin, yüzey, yazı
+  static const bg = _sky50;
+  static const surface = _white;
+  static const surfaceAlt = _mist;
+  static const text = _ink;
+  static const muted = _slate;
+  static const border = _line;
   static const transparent = Color(0x00000000);
+  static const shadow = Color(0x140F1B2D);
+
+  // Vurgu
+  static const accent = _sea;
+  static const accentSoft = _seaSoft;
+  static const onAccent = _white;
+  static const accentGlow = Color(0x330E7490);
+  static const borderActive = _sea;
 
   // Tahta
-  static const cell = _zinc900;
-  static const cellAlt = _zinc850;
-  static const select = _amber;
-  static const generatorDim = Color(0xB309090B);
-  static const badge = _zinc950;
-  static const badgeText = _amber;
-  static const generatorBase = [_amberDark, _amber, _amberLight];
-  static const generatorBaseStops = [0.0, 0.6, 1.0];
+  static const cell = Color(0xFFE4ECF2);
+  static const cellAlt = Color(0xFFDAE5EC);
+  static const select = _sea;
+  static const generatorDim = Color(0x990F1B2D);
+  static const badge = _ink;
+  static const badgeText = _white;
+  static const generatorBase = [_sandLight, _sand, _sandDark];
+  static const generatorBaseStops = [0.0, 0.55, 1.0];
 
-  /// Vurgu: butonlar, başlık yazısı, aktif durumlar.
-  static const gold = LinearGradient(
+  // Gradyanlar
+  static const accentGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [_amber, Color(0xFFFBBF24)],
+    colors: [_seaLight, _sea],
   );
 
-  /// Pasif buton.
-  static const silver = LinearGradient(colors: [_zinc700, _zinc700]);
+  static const disabledGradient = LinearGradient(colors: [_line, _line]);
 
   static const background = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [bg, bg2],
+    colors: [Color(0xFFE6F3F8), _sky50],
   );
-
-  static const panel = LinearGradient(colors: [panelTop, panelBottom]);
 
   /// Yarım onarılmış yapı için soluk renk matrisi.
   static const halfGreyMatrix = <double>[

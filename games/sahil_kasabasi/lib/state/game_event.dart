@@ -49,6 +49,17 @@ class OrderCompleted extends GameEvent {
   const OrderCompleted();
 }
 
+class PlayerLeveledUp extends GameEvent {
+  const PlayerLeveledUp({
+    required this.level,
+    required this.rewardCoins,
+    required this.rewardStars,
+  });
+  final int level;
+  final int rewardCoins;
+  final int rewardStars;
+}
+
 class BuildingRepaired extends GameEvent {
   const BuildingRepaired(this.buildingId, {required this.completed});
   final String buildingId;

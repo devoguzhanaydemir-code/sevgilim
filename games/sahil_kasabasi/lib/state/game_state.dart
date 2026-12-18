@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../config/game_config.dart';
 import '../levels/items.dart';
+import '../levels/player_levels.dart';
 import '../levels/start_board.dart';
 import '../levels/town.dart';
 import '../systems/merge_rules.dart';
@@ -42,6 +43,8 @@ class GameState extends ChangeNotifier {
   List<String?> _cells = List.filled(cols * rows, null);
   int _coins = GameConfig.startCoins;
   int _stars = GameConfig.startStars;
+  int _playerLevel = GameConfig.startPlayerLevel;
+  int _xp = 0;
   final Map<String, int> _buildingSteps = {};
   final Map<String, _GeneratorStatus> _generators = {};
   final List<String> _pendingGenerators = [];
@@ -56,6 +59,13 @@ class GameState extends ChangeNotifier {
   int get cellCount => _cells.length;
   int get coins => _coins;
   int get stars => _stars;
+  int get playerLevel => _playerLevel;
+
+  /// Mevcut seviyede biriken XP.
+  int get xp => _xp;
+
+  /// Sonraki seviyeye gereken toplam XP.
+  int get xpToNext => levelDef(_playerLevel).xpToNext;
   List<Order> get orders => List.unmodifiable(_orders);
   int? get selectedCell => _selectedCell;
   bool get hasPendingGenerator => _pendingGenerators.isNotEmpty;
@@ -93,6 +103,8 @@ class GameState extends ChangeNotifier {
     }
     _coins = GameConfig.startCoins;
     _stars = GameConfig.startStars;
+    _playerLevel = GameConfig.startPlayerLevel;
+    _xp = 0;
     _buildingSteps.clear();
     _generators.clear();
     _pendingGenerators.clear();
@@ -108,6 +120,10 @@ class GameState extends ChangeNotifier {
     'cells': _cells,
     'coins': _coins,
     'stars': _stars,
+    'level': _playerLevel,
+    'xp': _xp,
+    // Yalnız okuma için: site (static/js/devam.js) seviye çubuğunu çizer.
+    'xpToNext': xpToNext,
     'buildings': _buildingSteps,
     'generators': {
       for (final e in _generators.entries)
@@ -134,6 +150,11 @@ class GameState extends ChangeNotifier {
 
     _coins = j['coins'] as int? ?? GameConfig.startCoins;
     _stars = j['stars'] as int? ?? GameConfig.startStars;
+    _playerLevel = max(
+      GameConfig.startPlayerLevel,
+      j['level'] as int? ?? GameConfig.startPlayerLevel,
+    );
+    _xp = (j['xp'] as int? ?? 0).clamp(0, xpToNext - 1);
 
     _buildingSteps.clear();
     final steps = (j['buildings'] as Map?)?.cast<String, int>() ?? {};
@@ -236,6 +257,7 @@ class GameState extends ChangeNotifier {
       _cells[to] = merged;
       _cells[from] = null;
       _events.add(ItemsMerged(to));
+      _addXp(parseItem(merged)!.level * GameConfig.xpPerMergeLevel);
       result = MoveResult.merged;
     } else {
       _cells[to] = a;
@@ -317,7 +339,7 @@ class GameState extends ChangeNotifier {
       _orders.add(
         generateOrder(
           rng: _rng,
-          progress: progress,
+          playerLevel: _playerLevel,
           chainIds: chains,
           busyCustomers: {for (final o in _orders) o.customer},
         ),
@@ -342,14 +364,34 @@ class GameState extends ChangeNotifier {
     _stars += o.stars;
     _orders.removeAt(index);
     _events.add(const OrderCompleted());
+    _addXp(orderLevelSum(o) * GameConfig.xpPerOrderLevel);
     _placePendingGenerators();
     _fillOrders();
     _changed();
   }
 
-  // ---------- Kasaba ----------
+  // ---------- Oyuncu seviyesi ----------
 
-  int get progress => _buildingSteps.values.fold(0, (a, b) => a + b);
+  /// XP ekler; eşik aşıldıkça seviye atlar, ödül verir, olay yayınlar.
+  void _addXp(int amount) {
+    _xp += amount;
+    while (_xp >= xpToNext) {
+      final def = levelDef(_playerLevel);
+      _xp -= def.xpToNext;
+      _playerLevel++;
+      _coins += def.rewardCoins;
+      _stars += def.rewardStars;
+      _events.add(
+        PlayerLeveledUp(
+          level: _playerLevel,
+          rewardCoins: def.rewardCoins,
+          rewardStars: def.rewardStars,
+        ),
+      );
+    }
+  }
+
+  // ---------- Kasaba ----------
 
   int stepsOf(BuildingDef b) => _buildingSteps[b.id] ?? 0;
 

@@ -7,9 +7,22 @@ class UiConfig {
 
   // Panel ve buton
   static const double panelRadius = 16;
-  static const double pillRadius = 999;
-  static const double buttonGlowBlur = 14;
-  static const double buttonGlowY = 4;
+  static const double panelShadowBlur = 12;
+  static const double panelShadowY = 3;
+  static const double buttonRadius = 10;
+  static const double buttonGlowBlur = 10;
+  static const double buttonGlowY = 3;
+  static const double sheetRadius = 22;
+
+  // Seviye çubuğu
+  static const double levelBadge = 30;
+  static const double levelBarHeight = 6;
+  static const double levelBarWidth = 92;
+
+  // Zincir paneli
+  static const double chainStepWidth = 64;
+  static const double chainIcon = 34;
+  static const double chainArrow = 16;
 
   // Yazı puntoları
   static const double titleFont = 20;
@@ -18,6 +31,7 @@ class UiConfig {
   static const double buttonFont = 14;
   static const double buttonFontCompact = 12;
   static const double smallFont = 12;
+  static const double tinyFont = 10;
   static const double hintFont = 13;
   static const double cardTitleFont = 16;
   static const double bannerFont = 18;

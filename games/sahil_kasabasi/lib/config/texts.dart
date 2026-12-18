@@ -13,6 +13,22 @@ class Texts {
   static const townDoneBody =
       'Tüm yapılar onarıldı. Siparişlerle para toplamaya devam edebilirsin.';
 
+  static const chainTarget = 'İstenen';
+  static const chainOnBoard = 'tahtada';
+  static const close = 'Tamam';
+  static const chainNoSource = 'Bu zinciri üreten yapı henüz açılmadı.';
+
+  /// Kısa seviye etiketi: oyuncu ve eşya seviyesi için.
+  static String levelShort(int level) => 'Sv $level';
+  static String xpProgress(int xp, int max) => '$xp/$max XP';
+  static String levelUpTitle(int level) => 'Seviye $level!';
+  static String levelUpBody(int coins, int stars) =>
+      'Ödül: $coins para, $stars yıldız. Siparişler biraz zorlaştı.';
+  static String chainTitle(String chain) => '$chain zinciri';
+  static String chainSource(String generator) => 'Üretici: $generator';
+  static String chainRecipe(String from, String to) => '2 × $from = 1 $to';
+  static String chainStart(String name) => '$name üreticiden doğrudan çıkar.';
+
   static String sell(int coins) => 'Sat +$coins';
   static String recharge(int coins) => 'Doldur $coins';
   static String repair(int stars) => 'Onar $stars';

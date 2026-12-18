@@ -7,6 +7,7 @@ import '../config/ui_config.dart';
 import '../state/cell_value.dart';
 import '../state/game_state.dart';
 import '../state/order.dart';
+import 'chain_sheet.dart';
 import 'theme.dart';
 
 /// Aktif siparişler; eşyalar tahtadaysa "Teslim et" açılır.
@@ -32,6 +33,11 @@ class OrdersBar extends StatelessWidget {
                     order: orders[i],
                     ready: state.canFulfill(orders[i]),
                     onDeliver: () => state.fulfill(i),
+                    onItemTap: (item) => showChainSheet(
+                      context,
+                      state: state,
+                      targetValue: item,
+                    ),
                   ),
                 ),
               ),
@@ -47,11 +53,13 @@ class _OrderCard extends StatelessWidget {
     required this.order,
     required this.ready,
     required this.onDeliver,
+    required this.onItemTap,
   });
 
   final Order order;
   final bool ready;
   final VoidCallback onDeliver;
+  final ValueChanged<String> onItemTap;
 
   static const _reward = TextStyle(
     color: Palette.text,
@@ -60,7 +68,7 @@ class _OrderCard extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => MetalPanel(
+  Widget build(BuildContext context) => SurfacePanel(
     highlight: ready,
     padding: const EdgeInsets.all(8),
     child: Column(
@@ -80,11 +88,15 @@ class _OrderCard extends StatelessWidget {
             for (final item in order.items)
               Tooltip(
                 message: parseItem(item)?.name ?? item,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: AssetIcon(
-                    Assets.flutter(Assets.item(item)),
-                    size: UiConfig.orderItemIcon,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(UiConfig.buttonRadius),
+                  onTap: () => onItemTap(item),
+                  child: Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: AssetIcon(
+                      Assets.flutter(Assets.item(item)),
+                      size: UiConfig.orderItemIcon,
+                    ),
                   ),
                 ),
               ),
@@ -101,7 +113,7 @@ class _OrderCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 6),
-        MetalButton(
+        AccentButton(
           label: Texts.deliver,
           compact: true,
           onPressed: ready ? onDeliver : null,

@@ -48,7 +48,7 @@ class TownScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: Palette.text),
         ),
         const Expanded(
-          child: MetalText(Texts.town, size: UiConfig.screenTitleFont),
+          child: TitleText(Texts.town, size: UiConfig.screenTitleFont),
         ),
         CounterChip(icon: Assets.flutter(Assets.star), value: state.stars),
       ],
@@ -62,12 +62,12 @@ class _CompletedBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Padding(
     padding: EdgeInsets.only(bottom: 12),
-    child: MetalPanel(
+    child: SurfacePanel(
       highlight: true,
       padding: EdgeInsets.all(16),
       child: Column(
         children: [
-          MetalText(Texts.townDoneTitle, size: UiConfig.bannerFont),
+          TitleText(Texts.townDoneTitle, size: UiConfig.bannerFont),
           SizedBox(height: 4),
           Text(
             Texts.townDoneBody,
@@ -95,7 +95,7 @@ class _BuildingCard extends StatelessWidget {
 
     return Opacity(
       opacity: locked ? 0.45 : 1,
-      child: MetalPanel(
+      child: SurfacePanel(
         highlight: current,
         padding: const EdgeInsets.all(12),
         child: Row(
@@ -114,7 +114,7 @@ class _BuildingCard extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       done
-          ? MetalText(building.name, size: UiConfig.cardTitleFont)
+          ? TitleText(building.name, size: UiConfig.cardTitleFont)
           : Text(
               building.name,
               style: const TextStyle(
@@ -149,7 +149,7 @@ class _BuildingCard extends StatelessWidget {
 
   Widget _repairButton(int steps) {
     final cost = building.stepCosts[steps];
-    return MetalButton(
+    return AccentButton(
       label: Texts.repair(cost),
       compact: true,
       icon: AssetIcon(Assets.flutter(Assets.star), size: UiConfig.buttonIcon),
@@ -157,7 +157,7 @@ class _BuildingCard extends StatelessWidget {
     );
   }
 
-  static const _doneIcon = Icon(Icons.check_circle, color: Palette.goldLight);
+  static const _doneIcon = Icon(Icons.check_circle, color: Palette.accent);
 }
 
 /// Su zemininde yapı görseli: başlanmadıysa yıkıntı, yarımsa soluk.

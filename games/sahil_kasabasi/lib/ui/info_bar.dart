@@ -44,7 +44,7 @@ class _InfoBarState extends State<InfoBar> {
     listenable: widget.state,
     builder: (context, _) => Padding(
       padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
-      child: MetalPanel(
+      child: SurfacePanel(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: SizedBox(height: UiConfig.infoBarHeight, child: _content()),
       ),
@@ -76,7 +76,7 @@ class _InfoBarState extends State<InfoBar> {
             : Texts.generatorResting(s.cooldownLeftSeconds(gen.id)),
         action: charges > 0
             ? null
-            : MetalButton(
+            : AccentButton(
                 label: Texts.recharge(GameConfig.rechargeCoinCost),
                 compact: true,
                 icon: _coinIcon,
@@ -95,7 +95,7 @@ class _InfoBarState extends State<InfoBar> {
       subtitle: info.isMax
           ? Texts.itemMax(info.chain.name)
           : Texts.itemLevel(info.chain.name, info.level, info.chain.maxLevel),
-      action: MetalButton(
+      action: AccentButton(
         label: Texts.sell(s.sellValue(value)),
         compact: true,
         icon: _coinIcon,

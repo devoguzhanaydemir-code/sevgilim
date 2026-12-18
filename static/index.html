@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oyun Salonu</title>
 <meta name="description" content="Tarayıcıda oynanan küçük, özenli oyunlar.">
-<meta name="theme-color" content="#09090b">
-<link rel="stylesheet" href="css/site.css">
+<meta name="theme-color" content="#e6f3f8">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -19,24 +19,17 @@
   </header>
 
   <main class="container">
-    <section class="hero">
-      <span class="eyebrow">Yeni oyun: Sahil Kasabası</span>
-      <h1>Tarayıcıda oyna,<br><span class="accent">kurulum yok.</span></h1>
-      <p>Telefonda ve bilgisayarda çalışan küçük, özenli oyunlar. İlerlemen cihazında saklanır.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="oyunlar/sahil-kasabasi/">Sahil Kasabası'nı oyna</a>
-        <a class="btn btn-ghost" href="oyunlar.html">Tüm oyunlar</a>
+    <section class="intro">
+      <div>
+        <h1>Tarayıcıda oyna,<br><span class="accent">kurulum yok.</span></h1>
+        <p>Telefonda ve bilgisayarda çalışan küçük, özenli oyunlar. İlerlemen cihazında saklanır.</p>
       </div>
+      <a class="btn btn-ghost" href="oyunlar.html">Tüm oyunlar →</a>
     </section>
 
-    <section class="section">
-      <div class="section-head">
-        <div>
-          <h2>Öne çıkan</h2>
-          <p>En son eklenen oyun</p>
-        </div>
-      </div>
-      <a class="featured" href="oyunlar/sahil-kasabasi/">
+    <section class="bento">
+      <!-- Öne çıkan oyun: 2 sütun × 2 satır -->
+      <a class="tile tile-featured span-2 row-2" href="oyunlar/sahil-kasabasi/">
         <div class="cover" aria-hidden="true">
           <img class="c-palm" src="img/sahil-kasabasi/tile_71.png" alt="">
           <img class="c-fish1" src="img/sahil-kasabasi/fish_5.png" alt="">
@@ -46,11 +39,76 @@
         </div>
         <div class="body">
           <div class="tags"><span class="tag yeni">Yeni</span><span class="tag">Birleştirme</span><span class="tag">Bulmaca</span></div>
-          <h3>Sahil Kasabası</h3>
-          <p>Aynı eşyaları birleştirip daha değerlilerini yap, müşterilerin siparişlerini teslim et, kazandığın yıldızlarla sahil kasabasını yeniden kur.</p>
-          <div><span class="btn btn-primary">Oyna</span></div>
+          <h2>Sahil Kasabası</h2>
+          <p>Aynı eşyaları birleştirip daha değerlilerini yap, siparişleri teslim et, kazandığın yıldızlarla kasabayı yeniden kur.</p>
+          <div class="foot">
+            <span class="btn btn-primary">Oyna</span>
+            <span class="label">Ücretsiz · Kayıt gerekmez</span>
+          </div>
         </div>
       </a>
+
+      <!-- Kaldığın yerden: oyunun kaydından doldurulur (js/devam.js) -->
+      <a class="tile tile-progress span-2" href="oyunlar/sahil-kasabasi/" data-devam>
+        <span class="label">Sahil Kasabası</span>
+        <h3 data-baslik>Henüz başlamadın</h3>
+        <div class="level-row">
+          <div class="level-badge" data-sv>1</div>
+          <div style="flex:1">
+            <p data-xp>0 / 20 XP</p>
+            <div class="bar"><span data-bar style="width:0%"></span></div>
+          </div>
+        </div>
+        <div class="stats">
+          <span class="stat"><img src="img/sahil-kasabasi/coin.png" alt="Para"><span data-para>0</span></span>
+          <span class="stat"><img src="img/sahil-kasabasi/star.png" alt="Yıldız"><span data-yildiz>0</span></span>
+          <span class="btn btn-ghost" data-buton style="margin-left:auto;height:34px">Başla</span>
+        </div>
+      </a>
+
+      <!-- Zincir örneği -->
+      <div class="tile tile-chain">
+        <span class="label">Birleştirme zinciri</span>
+        <div class="chain" aria-label="Hamsi, Sardalya, Levrek, Orkinos">
+          <img src="img/sahil-kasabasi/fish_1.png" alt=""><i>›</i>
+          <img src="img/sahil-kasabasi/fish_3.png" alt=""><i>›</i>
+          <img src="img/sahil-kasabasi/fish_5.png" alt=""><i>›</i>
+          <img src="img/sahil-kasabasi/fish_7.png" alt="">
+        </div>
+        <p>Hamsiden orkinosa 7 seviye.</p>
+      </div>
+
+      <!-- Yakında -->
+      <div class="tile tile-soon">
+        <span class="label">Yakında</span>
+        <h3>Sıradaki oyun</h3>
+        <p>Hazırlanıyor.</p>
+      </div>
+
+      <!-- Nasıl oynanır: tam genişlik -->
+      <div class="tile span-3" style="grid-column: 1 / -1">
+        <span class="label">Nasıl oynanır</span>
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <div class="icons"><img src="img/sahil-kasabasi/tool_1.png" alt=""><i>+</i><img src="img/sahil-kasabasi/tool_1.png" alt=""><i>=</i><img src="img/sahil-kasabasi/tool_2.png" alt=""></div>
+            <b>Birleştir</b>
+            <span>Aynı iki eşyayı üst üste sürükle, bir üst seviyesi çıksın.</span>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <div class="icons"><img src="img/sahil-kasabasi/cafe_4.png" alt=""><i>→</i><img src="img/sahil-kasabasi/coin.png" alt=""><img src="img/sahil-kasabasi/star.png" alt=""></div>
+            <b>Teslim et</b>
+            <span>Müşterinin istediği eşyayı ver, para ve yıldız kazan.</span>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <div class="icons"><img src="img/sahil-kasabasi/star.png" alt=""><i>→</i><img src="img/sahil-kasabasi/tile_76.png" alt=""></div>
+            <b>Onar</b>
+            <span>Yıldızlarla iskeleyi, kafeyi, feneri yeniden kur.</span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -60,5 +118,6 @@
       <a href="licenses/kenney_generic-items.txt">Görseller ve sesler: Kenney (CC0)</a>
     </div>
   </footer>
+  <script src="js/devam.js?v=4"></script>
 </body>
 </html>

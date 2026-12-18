@@ -19,13 +19,24 @@ class GameConfig {
   static const int sellCoinPerLevel = 1;
   static const int orderCoinPerLevel = 4;
 
+  // Oyuncu seviyesi (tablo: levels/player_levels.dart)
+  static const int startPlayerLevel = 1;
+
+  /// Birleşmede: sonuç eşyanın seviyesi × bu kadar XP.
+  static const int xpPerMergeLevel = 1;
+
+  /// Siparişte: istenen seviyelerin toplamı × bu kadar XP.
+  static const int xpPerOrderLevel = 5;
+
   // Siparişler
   static const int activeOrderCount = 3;
   static const int orderBaseMaxLevel = 2;
 
-  /// Her N onarım adımında siparişin en yüksek seviyesi +1.
-  static const int orderProgressPerLevel = 2;
-  static const int orderSecondItemFromProgress = 2;
+  /// Her N oyuncu seviyesinde siparişin en yüksek eşya seviyesi +1.
+  static const int playerLevelsPerOrderLevel = 2;
+
+  /// Bu oyuncu seviyesinden itibaren siparişler 2 eşya isteyebilir.
+  static const int orderSecondItemFromLevel = 3;
 
   /// Sipariş seviyesi, en yüksek seviyenin en fazla bu kadar altına iner.
   static const int orderLevelSpread = 2;

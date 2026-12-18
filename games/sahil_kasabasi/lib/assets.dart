@@ -36,8 +36,10 @@ class Assets {
   static const sfxError = 'error.ogg';
   static const sfxOrder = 'order.ogg';
   static const sfxBuild = 'build.ogg';
+  static const sfxLevelUp = 'levelup.ogg';
 
   static const allSounds = [
+    sfxLevelUp,
     sfxTap,
     sfxDrop,
     sfxMerge,

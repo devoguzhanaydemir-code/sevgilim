@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sahil_kasabasi/assets.dart';
 import 'package:sahil_kasabasi/config/game_config.dart';
 import 'package:sahil_kasabasi/levels/items.dart';
+import 'package:sahil_kasabasi/levels/player_levels.dart';
 import 'package:sahil_kasabasi/levels/start_board.dart';
 import 'package:sahil_kasabasi/levels/town.dart';
 
@@ -64,6 +65,23 @@ void main() {
     }
     for (final s in Assets.allSounds) {
       expect(File('${Assets.audioRoot}$s').existsSync(), isTrue, reason: s);
+    }
+  });
+
+  test('seviye tablosu dolu, eşikler artan, ödüller pozitif', () {
+    expect(playerLevels, isNotEmpty);
+    for (var i = 0; i < playerLevels.length; i++) {
+      final l = playerLevels[i];
+      expect(l.xpToNext, greaterThan(0), reason: 'sv ${i + 1}');
+      expect(l.rewardCoins, greaterThanOrEqualTo(0), reason: 'sv ${i + 1}');
+      expect(l.rewardStars, greaterThanOrEqualTo(0), reason: 'sv ${i + 1}');
+      if (i > 0) {
+        expect(
+          l.xpToNext,
+          greaterThanOrEqualTo(playerLevels[i - 1].xpToNext),
+          reason: 'sv ${i + 1}',
+        );
+      }
     }
   });
 

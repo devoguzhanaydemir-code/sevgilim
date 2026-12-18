@@ -33,6 +33,7 @@ class AudioSystem {
       GeneratorEmpty() || BoardFull() => Assets.sfxError,
       OrderCompleted() => Assets.sfxOrder,
       BuildingRepaired() => Assets.sfxBuild,
+      PlayerLeveledUp() => Assets.sfxLevelUp,
       ItemSpawned() => null,
     };
     if (sound == null) return;

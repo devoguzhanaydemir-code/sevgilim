@@ -2,7 +2,9 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahil_kasabasi/config/game_config.dart';
+import 'package:sahil_kasabasi/levels/player_levels.dart';
 import 'package:sahil_kasabasi/levels/town.dart';
+import 'package:sahil_kasabasi/state/game_event.dart';
 import 'package:sahil_kasabasi/state/cell_value.dart';
 import 'package:sahil_kasabasi/state/game_state.dart';
 
@@ -99,6 +101,40 @@ void main() {
       expect(s.repair(cafe), isTrue);
     }
     expect(s.cells.contains(generatorValue('bell')), isTrue);
+  });
+
+  test('birleşme XP verir, eşikte seviye atlar ve ödül gelir', () {
+    final e = emptyCells(fresh());
+    final def = levelDef(1);
+    // fish_4 + fish_4 -> fish_5 : 5 XP. Eşiği aşacak kadar çift koy.
+    final pairs = (def.xpToNext / 5).ceil();
+    final put = <int, String?>{};
+    for (var k = 0; k < pairs * 2; k++) {
+      put[e[k]] = 'fish_4';
+    }
+    final s = withCells(put);
+    final events = <Object>[];
+    s.events.listen(events.add);
+    final coins = s.coins;
+    final stars = s.stars;
+
+    for (var k = 0; k < pairs; k++) {
+      expect(s.move(e[2 * k], e[2 * k + 1]), MoveResult.merged);
+    }
+    expect(s.playerLevel, 2);
+    expect(s.xp, pairs * 5 - def.xpToNext);
+    expect(s.coins, coins + def.rewardCoins);
+    expect(s.stars, stars + def.rewardStars);
+    expect(events.whereType<PlayerLeveledUp>().single.level, 2);
+  });
+
+  test('seviye ve XP kayıttan geri gelir', () {
+    final json = fresh().toJson()
+      ..['level'] = 4
+      ..['xp'] = 12;
+    final s = loaded(json);
+    expect(s.playerLevel, 4);
+    expect(s.xp, 12);
   });
 
   test('bozuk ve eski kayıt ayıklanır', () {

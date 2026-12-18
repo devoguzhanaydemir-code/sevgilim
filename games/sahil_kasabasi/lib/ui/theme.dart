@@ -3,38 +3,43 @@ import 'package:flutter/material.dart';
 import '../config/palette.dart';
 import '../config/ui_config.dart';
 
-/// Ortak metalik arayüz parçaları. Renkler [Palette], boyutlar [UiConfig].
+/// Ortak arayüz parçaları. Renkler [Palette], boyutlar [UiConfig].
 
-/// Metalik gradyanlı yazı.
-class MetalText extends StatelessWidget {
-  const MetalText(
+/// Başlık yazısı; istenirse gradyanlı.
+class TitleText extends StatelessWidget {
+  const TitleText(
     this.text, {
     super.key,
     this.size = UiConfig.titleFont,
-    this.gradient = Palette.gold,
+    this.accent = false,
   });
 
   final String text;
   final double size;
-  final Gradient gradient;
+  final bool accent;
 
   @override
-  Widget build(BuildContext context) => ShaderMask(
-    shaderCallback: gradient.createShader,
-    child: Text(
+  Widget build(BuildContext context) {
+    final label = Text(
       text,
       style: TextStyle(
         fontSize: size,
         fontWeight: FontWeight.w800,
-        color: Colors.white,
+        letterSpacing: -0.2,
+        color: accent ? Colors.white : Palette.text,
       ),
-    ),
-  );
+    );
+    if (!accent) return label;
+    return ShaderMask(
+      shaderCallback: Palette.accentGradient.createShader,
+      child: label,
+    );
+  }
 }
 
-/// Yarı saydam, ince kenarlı panel.
-class MetalPanel extends StatelessWidget {
-  const MetalPanel({
+/// Beyaz yüzey, ince kenar, yumuşak gölge: zeminden net ayrılır.
+class SurfacePanel extends StatelessWidget {
+  const SurfacePanel({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(10),
@@ -49,19 +54,27 @@ class MetalPanel extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: padding,
     decoration: BoxDecoration(
+      color: Palette.surface,
       borderRadius: BorderRadius.circular(UiConfig.panelRadius),
-      gradient: Palette.panel,
       border: Border.all(
         color: highlight ? Palette.borderActive : Palette.border,
+        width: highlight ? 2 : 1,
       ),
+      boxShadow: const [
+        BoxShadow(
+          color: Palette.shadow,
+          blurRadius: UiConfig.panelShadowBlur,
+          offset: Offset(0, UiConfig.panelShadowY),
+        ),
+      ],
     ),
     child: child,
   );
 }
 
-/// Altın gradyanlı buton; [onPressed] null ise gümüş ve sönük.
-class MetalButton extends StatelessWidget {
-  const MetalButton({
+/// Vurgu butonu; [onPressed] null ise sönük.
+class AccentButton extends StatelessWidget {
+  const AccentButton({
     super.key,
     required this.label,
     required this.onPressed,
@@ -77,9 +90,9 @@ class MetalButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
-    final radius = BorderRadius.circular(UiConfig.pillRadius);
+    final radius = BorderRadius.circular(UiConfig.buttonRadius);
     return Opacity(
-      opacity: enabled ? 1 : 0.4,
+      opacity: enabled ? 1 : 0.6,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -91,12 +104,14 @@ class MetalButton extends StatelessWidget {
               vertical: compact ? 6 : 9,
             ),
             decoration: BoxDecoration(
-              gradient: enabled ? Palette.gold : Palette.silver,
+              gradient: enabled
+                  ? Palette.accentGradient
+                  : Palette.disabledGradient,
               borderRadius: radius,
               boxShadow: enabled
                   ? const [
                       BoxShadow(
-                        color: Palette.goldGlow,
+                        color: Palette.accentGlow,
                         blurRadius: UiConfig.buttonGlowBlur,
                         offset: Offset(0, UiConfig.buttonGlowY),
                       ),
@@ -110,8 +125,8 @@ class MetalButton extends StatelessWidget {
                 Text(
                   label,
                   style: TextStyle(
-                    color: Palette.goldDark,
-                    fontWeight: FontWeight.w800,
+                    color: enabled ? Palette.onAccent : Palette.muted,
+                    fontWeight: FontWeight.w700,
                     fontSize: compact
                         ? UiConfig.buttonFontCompact
                         : UiConfig.buttonFont,
@@ -153,7 +168,7 @@ class CounterChip extends StatelessWidget {
   final int value;
 
   @override
-  Widget build(BuildContext context) => MetalPanel(
+  Widget build(BuildContext context) => SurfacePanel(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
     child: Row(
       mainAxisSize: MainAxisSize.min,
@@ -172,7 +187,7 @@ class CounterChip extends StatelessWidget {
   );
 }
 
-/// Ekranın ortak iskeleti: gradyan zemin, güvenli alan, en fazla genişlik.
+/// Ekranın ortak iskeleti: zemin, güvenli alan, en fazla genişlik.
 class ScreenFrame extends StatelessWidget {
   const ScreenFrame({super.key, required this.child});
 

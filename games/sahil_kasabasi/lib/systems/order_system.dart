@@ -6,19 +6,19 @@ import '../levels/start_board.dart';
 import '../state/cell_value.dart';
 import '../state/order.dart';
 
-/// İlerlemeye ve açık zincirlere göre yeni sipariş üretir.
+/// Oyuncu seviyesine ve açık zincirlere göre yeni sipariş üretir.
 /// [chainIds] boş olmamalı.
 Order generateOrder({
   required Random rng,
-  required int progress,
+  required int playerLevel,
   required List<String> chainIds,
   required Set<String> busyCustomers,
 }) {
   final maxLevelByProgress =
       GameConfig.orderBaseMaxLevel +
-      progress ~/ GameConfig.orderProgressPerLevel;
+      (playerLevel - 1) ~/ GameConfig.playerLevelsPerOrderLevel;
   final count =
-      progress >= GameConfig.orderSecondItemFromProgress && rng.nextBool()
+      playerLevel >= GameConfig.orderSecondItemFromLevel && rng.nextBool()
       ? 2
       : 1;
 
@@ -44,6 +44,10 @@ Order generateOrder({
         : GameConfig.smallOrderStars,
   );
 }
+
+/// Siparişin istediği seviyelerin toplamı (XP hesabı için).
+int orderLevelSum(Order o) =>
+    o.items.fold(0, (sum, v) => sum + (parseItem(v)?.level ?? 0));
 
 /// Siparişin her eşyası için ayrı bir hücre bulur; eksik varsa null.
 List<int>? findCells(List<String?> cells, List<String> items) {
