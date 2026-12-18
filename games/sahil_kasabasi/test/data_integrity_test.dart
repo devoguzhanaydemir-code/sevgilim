@@ -7,6 +7,7 @@ import 'package:sahil_kasabasi/levels/items.dart';
 import 'package:sahil_kasabasi/levels/player_levels.dart';
 import 'package:sahil_kasabasi/levels/start_board.dart';
 import 'package:sahil_kasabasi/levels/town.dart';
+import 'package:sahil_kasabasi/levels/town_map.dart';
 
 /// levels/ altındaki veri dosyalarında yazım hatası ya da eksik asset
 /// oyun açılmadan burada yakalanır.
@@ -87,5 +88,27 @@ void main() {
 
   test('müşteri sayısı aktif siparişten fazla', () {
     expect(customerNames.length, greaterThan(GameConfig.activeOrderCount));
+  });
+
+  test('kasaba haritası düzgün, her yapının yeri harita içinde', () {
+    const map = townMap;
+    expect(map.rows, isNotEmpty);
+    for (final row in map.rows) {
+      expect(row.length, map.cols, reason: row);
+      for (final ch in row.split('')) {
+        expect(map.legend.containsKey(ch), isTrue, reason: ch);
+      }
+    }
+    bool inside(double col, double row) =>
+        col >= 0 && col < map.cols && row >= 0 && row < map.rowCount;
+    for (final b in buildings) {
+      final spot = map.spots[b.id];
+      expect(spot, isNotNull, reason: b.id);
+      expect(inside(spot!.col, spot.row), isTrue, reason: b.id);
+    }
+    for (final d in map.decorations) {
+      expect(inside(d.col, d.row), isTrue, reason: d.sprite);
+      expect(Assets.townImages, contains(d.sprite));
+    }
   });
 }

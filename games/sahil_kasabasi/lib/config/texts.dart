@@ -8,7 +8,11 @@ class Texts {
   static const deliver = 'Teslim et';
   static const hintEmpty =
       'Aynı iki eşyayı üst üste sürükle, bir üst seviyeye birleşsin.';
-  static const lockedBuilding = 'Önceki yapıyı bitir.';
+  static const townHint = 'Sürükle, iki parmakla yakınlaştır';
+  static const buildingDone = 'Tamamlandı';
+  static String lockedBy(String name) => 'Önce $name onarılmalı.';
+  static String needStars(int missing) => '$missing yıldız daha lazım';
+  static String repairProgress(int done, int total) => 'Onarım $done/$total';
   static const townDoneTitle = 'Kasaba yeniden ayağa kalktı!';
   static const townDoneBody =
       'Tüm yapılar onarıldı. Siparişlerle para toplamaya devam edebilirsin.';

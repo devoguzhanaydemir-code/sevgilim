@@ -53,6 +53,12 @@ class Palette {
   static const itemOutline = Color(0xF20B1422);
   static const itemShadow = Color(0x590B1422);
 
+  // Kasaba haritası
+  static const townMarker = _white;
+  static const townMarkerFill = Color(0x40FFFFFF);
+  static const townDust = Color(0xCCE8DCC0);
+  static const townSea = Color(0xFF9FDDF0);
+
   // Gradyanlar
   static const accentGradient = LinearGradient(
     begin: Alignment.topLeft,

@@ -43,8 +43,11 @@ class UiConfig {
   static const double buttonIcon = 14;
   static const double infoIcon = 36;
   static const double stepStar = 16;
-  static const double buildingPicture = 64;
-  static const double waterTileScale = 4;
+  static const double buildingPicture = 72;
+
+  // Kasaba ekranı
+  static const double townBarPadding = 10;
+  static const double townBarRadius = 14;
 
   // İkon konturu: ikon boyuna oran, piksel alt/üst sınırı
   static const double iconOutlineRatio = 0.03;
