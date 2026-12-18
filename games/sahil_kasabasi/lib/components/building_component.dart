@@ -10,6 +10,7 @@ import '../assets.dart';
 import '../config/palette.dart';
 import '../config/town_config.dart';
 import '../levels/town.dart';
+import 'native_sprite.dart';
 import '../state/game_state.dart';
 
 /// Haritadaki yapı: başlanmadıysa yıkıntı, yarımsa soluk, bitince tam renk.
@@ -22,7 +23,7 @@ class BuildingComponent extends PositionComponent with TapCallbacks {
     required Vector2 center,
   }) : super(
          position: center,
-         size: Vector2.all(TownConfig.tileSize * TownConfig.buildingScale),
+         size: Vector2.all(TownConfig.tileSize),
          anchor: Anchor.center,
        );
 
@@ -42,7 +43,9 @@ class BuildingComponent extends PositionComponent with TapCallbacks {
   @override
   Future<void> onLoad() async {
     final images = findGame()!.images;
-    _building = Sprite(images.fromCache(def.sprite));
+    final image = images.fromCache(def.sprite);
+    _building = Sprite(image);
+    size = nativeSize(image);
     _ruin = Sprite(images.fromCache(Assets.townRuin));
     _star = Sprite(images.fromCache(Assets.star));
   }

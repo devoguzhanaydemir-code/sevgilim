@@ -3,17 +3,26 @@
 class TownConfig {
   TownConfig._();
 
+  /// Kaynak karonun piksel boyu. Her görsel bu ölçekte (1 kaynak piksel =
+  /// tileSize / sourceTilePx dünya birimi) çizilir, hiç büyütülmez.
+  static const double sourceTilePx = 256;
+
   /// Bir karonun dünya birimindeki boyu.
   static const double tileSize = 64;
 
-  /// Karolar arasında ince çizgi kalmasın diye her karo bu kadar taşar.
-  static const double tileOverlap = 0.5;
-  static const double buildingScale = 1.35;
-  static const double decorScale = 1.1;
+  /// Bir kaynak pikselin dünya birimindeki karşılığı.
+  static const double worldPerPx = tileSize / sourceTilePx;
 
-  // Kamera: yakınlık, haritayı ekrana tam dolduran değere çarpan
-  static const double startZoomFactor = 1.0;
-  static const double maxZoomFactor = 2.6;
+  /// Bu yoğunlukta bulanıklık olmadan çıkılabilecek en yakın zoom.
+  static double sharpZoomLimit(double devicePixelRatio) =>
+      1 / (worldPerPx * devicePixelRatio);
+
+  /// Karolar arasında ince çizgi kalmasın diye her karo bu kadar taşar.
+  static const double tileOverlap = 1;
+
+  // Kamera. En yakın zoom, ekran pikseli kaynak pikselini aşmayacak
+  // şekilde cihazın piksel yoğunluğundan hesaplanır (bulanıklık olmaz).
+  static const double startZoomFactor = 1.15;
   static const double wheelZoomStep = 0.0015;
   static const double focusSeconds = 0.6;
   static const double nextFocusDelay = 0.9;

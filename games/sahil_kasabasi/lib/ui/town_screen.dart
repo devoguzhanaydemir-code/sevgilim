@@ -24,10 +24,17 @@ class _TownScreenState extends State<TownScreen> {
   late final TownGame _game = TownGame(
     state: widget.state,
     onBuildingTap: (b) => showBuildingSheet(context, widget.state, b),
+    devicePixelRatio: 1,
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    // Oyun yüklenmeden önce de, ekran değişince de güncel yoğunluk geçer.
+    _game.devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
+    return _scaffold(context);
+  }
+
+  Widget _scaffold(BuildContext context) => Scaffold(
     backgroundColor: Palette.townSea,
     body: Stack(
       children: [

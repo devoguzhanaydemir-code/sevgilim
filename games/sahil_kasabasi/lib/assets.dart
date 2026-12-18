@@ -24,20 +24,17 @@ class Assets {
   static const starOutline = 'ui/star_outline.png';
   static const check = 'ui/icon_checkmark.png';
 
-  // Kasaba haritası
-  static const townGrass = 'town/grass.png';
-  static const townGrassAlt = 'town/grass_alt.png';
-  static const townSand = 'town/sand.png';
-  static const townSandAlt = 'town/sand_alt.png';
+  // Kasaba haritası. Karolar TownConfig.sourceTilePx boyunda olmalı (test
+  // denetler); düşük çözünürlüklü görsel büyütülünce bulanıklaşır.
+  static const townBeach = 'town/beach.png';
   static const townWater = 'town/water.png';
-  static const townForest = 'town/forest.png';
-  static const townForestAlt = 'town/forest_alt.png';
-  static const townGrove = 'town/grove.png';
   static const townRuin = 'town/ruin.png';
-  static const townTree1 = 'town/tree_1.png';
-  static const townTree2 = 'town/tree_2.png';
+  static const townTree = 'town/tree.png';
   static const townPine = 'town/pine.png';
   static const townBush = 'town/bush.png';
+  static const townPalm = 'town/palm.png';
+  static const townPalmSmall = 'town/palm_small.png';
+  static const townShip = 'town/ship.png';
 
   /// Flutter Image.asset için tam yol.
   static String flutter(String path) => '$imagesRoot$path';
@@ -71,19 +68,15 @@ class Assets {
 
   /// Kasaba ekranının yükleyeceği görseller.
   static List<String> get townImages => {
-    townGrass,
-    townGrassAlt,
-    townSand,
-    townSandAlt,
+    townBeach,
     townWater,
-    townForest,
-    townForestAlt,
-    townGrove,
     townRuin,
-    townTree1,
-    townTree2,
+    townTree,
     townPine,
     townBush,
+    townPalm,
+    townPalmSmall,
+    townShip,
     star,
     for (final b in buildings) b.sprite,
   }.toList();

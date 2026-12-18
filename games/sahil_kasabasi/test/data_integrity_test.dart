@@ -1,8 +1,11 @@
+import 'dart:math';
+import 'dart:typed_data';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahil_kasabasi/assets.dart';
 import 'package:sahil_kasabasi/config/game_config.dart';
+import 'package:sahil_kasabasi/config/town_config.dart';
 import 'package:sahil_kasabasi/levels/items.dart';
 import 'package:sahil_kasabasi/levels/player_levels.dart';
 import 'package:sahil_kasabasi/levels/start_board.dart';
@@ -92,11 +95,20 @@ void main() {
 
   test('kasaba haritası düzgün, her yapının yeri harita içinde', () {
     const map = townMap;
-    expect(map.rows, isNotEmpty);
-    for (final row in map.rows) {
-      expect(row.length, map.cols, reason: row);
+    expect(map.ground, isNotEmpty);
+    final d = map.decorDensity;
+    expect(map.decor.length, map.rowCount * d);
+    for (final row in map.decor) {
+      expect(row.length, map.cols * d, reason: row);
       for (final ch in row.split('')) {
-        expect(map.legend.containsKey(ch), isTrue, reason: ch);
+        if (ch == townEmpty) continue;
+        expect(map.decorLegend.containsKey(ch), isTrue, reason: ch);
+      }
+    }
+    for (var r = 0; r < map.rowCount; r++) {
+      expect(map.ground[r].length, map.cols, reason: 'zemin $r');
+      for (final ch in map.ground[r].split('')) {
+        expect(map.groundLegend.containsKey(ch), isTrue, reason: ch);
       }
     }
     bool inside(double col, double row) =>
@@ -105,10 +117,44 @@ void main() {
       final spot = map.spots[b.id];
       expect(spot, isNotNull, reason: b.id);
       expect(inside(spot!.col, spot.row), isTrue, reason: b.id);
+      // Yapının karosundaki tüm süs hücreleri boş olmalı.
+      for (var dr = 0; dr < d; dr++) {
+        for (var dc = 0; dc < d; dc++) {
+          final ch =
+              map.decor[spot.row.toInt() * d + dr][spot.col.toInt() * d + dc];
+          expect(ch, townEmpty, reason: '${b.id} süsle çakışıyor');
+        }
+      }
     }
-    for (final d in map.decorations) {
+    for (final d in map.extras) {
       expect(inside(d.col, d.row), isTrue, reason: d.sprite);
-      expect(Assets.townImages, contains(d.sprite));
     }
   });
+
+  // Kasabada bulanık görsel olmasın: zemin karoları tam kaynak boyunda,
+  // yapılar en az o boyda. 64 px'lik görsel eklenirse test düşer.
+  test('kasaba görselleri net çözünürlükte', () {
+    final px = TownConfig.sourceTilePx.toInt();
+    final tiles = {...townMap.groundLegend.values.nonNulls, townMap.base};
+    for (final path in tiles) {
+      expect(_pngSize(path), (px, px), reason: path);
+    }
+    final objects = {
+      for (final b in buildings) b.sprite,
+      ...townMap.decorLegend.values,
+      for (final d in townMap.extras) d.sprite,
+      Assets.townRuin,
+    };
+    for (final path in objects) {
+      final (w, h) = _pngSize(path);
+      expect(max(w, h), greaterThanOrEqualTo(px), reason: path);
+    }
+  });
+}
+
+/// PNG başlığından (genişlik, yükseklik) okur.
+(int, int) _pngSize(String path) {
+  final bytes = File('${Assets.imagesRoot}$path').readAsBytesSync();
+  final data = ByteData.sublistView(bytes);
+  return (data.getUint32(16), data.getUint32(20));
 }

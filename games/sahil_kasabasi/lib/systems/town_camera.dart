@@ -10,10 +10,13 @@ import '../config/town_config.dart';
 /// Kasaba kamerası: kaydırma, yakınlaştırma, yapıya odaklanma.
 /// Görüş hiçbir zaman harita dışına taşmaz.
 class TownCamera {
-  TownCamera(this.camera, this.mapSize);
+  TownCamera(this.camera, this.mapSize, this.devicePixelRatio);
 
   final CameraComponent camera;
   final Vector2 mapSize;
+
+  /// Ekran değişince güncellenir; en yakın zoom buna bağlı.
+  double devicePixelRatio;
   double _scaleStartZoom = 1;
 
   Viewfinder get _view => camera.viewfinder;
@@ -21,10 +24,16 @@ class TownCamera {
 
   /// Haritayı ekrana boşluksuz dolduran en küçük yakınlık.
   double get _fillZoom => max(_screen.x / mapSize.x, _screen.y / mapSize.y);
-  double get _maxZoom => _fillZoom * TownConfig.maxZoomFactor;
+
+  /// Keskinlik sınırı; ekran haritadan büyükse doldurma önceliklidir.
+  double get _maxZoom =>
+      max(_fillZoom, TownConfig.sharpZoomLimit(devicePixelRatio));
 
   void reset(Vector2 target) {
-    _view.zoom = _fillZoom * TownConfig.startZoomFactor;
+    _view.zoom = (_fillZoom * TownConfig.startZoomFactor).clamp(
+      _fillZoom,
+      _maxZoom,
+    );
     _view.position = _clamped(target);
   }
 

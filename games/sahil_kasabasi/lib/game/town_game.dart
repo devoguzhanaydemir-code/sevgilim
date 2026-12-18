@@ -7,6 +7,7 @@ import 'package:flame/game.dart';
 
 import '../assets.dart';
 import '../components/building_component.dart';
+import '../components/native_sprite.dart';
 import '../components/town_ground.dart';
 import '../components/town_marker.dart';
 import '../config/palette.dart';
@@ -20,9 +21,16 @@ import '../systems/town_camera.dart';
 /// Kasaba haritası: karoları, süsleri ve yapıları yükler; onarım olayında
 /// efekti oynatır ve kamerayı sıradaki yapıya götürür.
 class TownGame extends FlameGame with ScrollDetector {
-  TownGame({required this.state, required this.onBuildingTap});
+  TownGame({
+    required this.state,
+    required this.onBuildingTap,
+    required this.devicePixelRatio,
+  });
 
   final GameState state;
+
+  /// Ekranın piksel yoğunluğu; keskin kalınabilecek en yakın zoomu belirler.
+  double devicePixelRatio;
   final void Function(BuildingDef) onBuildingTap;
 
   final _buildings = <String, BuildingComponent>{};
@@ -44,19 +52,22 @@ class TownGame extends FlameGame with ScrollDetector {
     final mapSize =
         Vector2(map.cols.toDouble(), map.rowCount.toDouble()) *
         TownConfig.tileSize;
-    _camera = TownCamera(camera, mapSize);
+    _camera = TownCamera(camera, mapSize, devicePixelRatio);
     world.add(TownGround(map, _camera));
 
-    for (final d in map.decorations) {
-      final center = _toWorld(d.col, d.row);
+    for (var r = 0; r < map.decor.length; r++) {
+      final row = map.decor[r];
+      for (var c = 0; c < row.length; c++) {
+        final sprite = map.decorLegend[row[c]];
+        if (sprite == null) continue;
+        final cell = TownConfig.tileSize / map.decorDensity;
+        final center = Vector2(c + 0.5, r + 0.5) * cell;
+        world.add(nativeSprite(images.fromCache(sprite), center));
+      }
+    }
+    for (final d in map.extras) {
       world.add(
-        SpriteComponent(
-          sprite: Sprite(images.fromCache(d.sprite)),
-          position: center,
-          size: Vector2.all(TownConfig.tileSize * TownConfig.decorScale),
-          anchor: Anchor.center,
-          priority: center.y.round(),
-        ),
+        nativeSprite(images.fromCache(d.sprite), _toWorld(d.col, d.row)),
       );
     }
 
@@ -117,7 +128,11 @@ class TownGame extends FlameGame with ScrollDetector {
   @override
   void onGameResize(Vector2 size) {
     super.onGameResize(size);
-    if (_ready) _camera.fitBounds();
+    if (_ready) {
+      _camera
+        ..devicePixelRatio = devicePixelRatio
+        ..fitBounds();
+    }
   }
 
   @override

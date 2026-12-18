@@ -1,8 +1,11 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../assets.dart';
 import '../config/palette.dart';
 import '../config/texts.dart';
+import '../config/town_config.dart';
 import '../config/ui_config.dart';
 import '../levels/town.dart';
 import '../state/game_state.dart';
@@ -45,11 +48,7 @@ class _BuildingSheet extends StatelessWidget {
           children: [
             Row(
               children: [
-                Image.asset(
-                  Assets.flutter(building.sprite),
-                  width: UiConfig.buildingPicture,
-                  height: UiConfig.buildingPicture,
-                ),
+                _picture(context),
                 const SizedBox(width: 14),
                 Expanded(child: _details(steps, total)),
               ],
@@ -57,6 +56,24 @@ class _BuildingSheet extends StatelessWidget {
             const SizedBox(height: 16),
             _action(context, steps, total),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// Görsel kaynak pikselinden büyük çizilmez; yoğun ekranda küçülür ama
+  /// bulanıklaşmaz.
+  Widget _picture(BuildContext context) {
+    final sharp =
+        TownConfig.sourceTilePx / MediaQuery.devicePixelRatioOf(context);
+    final side = min(UiConfig.buildingPicture, sharp);
+    return SizedBox.square(
+      dimension: UiConfig.buildingPicture,
+      child: Center(
+        child: Image.asset(
+          Assets.flutter(building.sprite),
+          width: side,
+          height: side,
         ),
       ),
     );
