@@ -40,6 +40,21 @@ jobs:
           mkdir -p site/oyunlar
           cp -r games/sahil_kasabasi/build/web site/oyunlar/sahil-kasabasi
 
+      # Oyun CanvasKit'i gstatic CDN'inden yükler; yerel kopya (~36 MB) ve
+      # hata ayıklama sembolleri hiç indirilmez. Bootstrap CDN'i
+      # göstermiyorsa (Flutter davranışı değişirse) klasöre dokunulmaz.
+      - name: Kullanılmayan dosyaları ayıkla
+        working-directory: site/oyunlar/sahil-kasabasi
+        run: |
+          find . -name '*.symbols' -delete
+          if grep -q 'gstatic.com/flutter-canvaskit' flutter_bootstrap.js \
+             && ! grep -q '"useLocalCanvasKit":true' flutter_bootstrap.js; then
+            rm -rf canvaskit
+          else
+            echo "::warning::CanvasKit CDN'den yüklenmiyor, klasör korundu"
+          fi
+          du -sh .
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
