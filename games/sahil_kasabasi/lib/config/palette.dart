@@ -1,60 +1,56 @@
 import 'package:flutter/painting.dart';
 
-/// Tüm renkler ve gradyanlar: metalik / parlak tema.
+/// Tüm renkler ve gradyanlar. Sitedeki tasarım sistemiyle aynı:
+/// koyu nötr (zinc) + tek vurgu (amber). Bkz. static/css/site.css :root.
 class Palette {
   Palette._();
 
+  // Temel tonlar (site.css ile birebir)
+  static const _zinc950 = Color(0xFF09090B);
+  static const _zinc900 = Color(0xFF18181B);
+  static const _zinc850 = Color(0xFF1F1F23);
+  static const _zinc800 = Color(0xFF27272A);
+  static const _zinc700 = Color(0xFF3F3F46);
+  static const _zinc400 = Color(0xFFA1A1AA);
+  static const _zinc50 = Color(0xFFFAFAFA);
+  static const _amber = Color(0xFFF59E0B);
+  static const _amberLight = Color(0xFFFDE68A);
+  static const _amberDark = Color(0xFFB45309);
+  static const _amberInk = Color(0xFF1C1205);
+
   // Zemin ve yazı
-  static const bg = Color(0xFF0A0B10);
-  static const bg2 = Color(0xFF12141C);
-  static const text = Color(0xFFE9ECF2);
-  static const muted = Color(0xFF9AA3B2);
-  static const goldLight = Color(0xFFF7E08A);
-  static const goldDark = Color(0xFF1A1408);
-  static const goldGlow = Color(0x59C9A227);
-  static const border = Color(0x1AFFFFFF);
-  static const borderActive = Color(0x99F7E08A);
-  static const panelTop = Color(0x14FFFFFF);
-  static const panelBottom = Color(0x05FFFFFF);
+  static const bg = _zinc950;
+  static const bg2 = _zinc950;
+  static const text = _zinc50;
+  static const muted = _zinc400;
+  static const goldLight = _amber;
+  static const goldDark = _amberInk;
+  static const goldGlow = Color(0x40F59E0B);
+  static const border = _zinc800;
+  static const borderActive = _amber;
+  static const panelTop = _zinc900;
+  static const panelBottom = _zinc900;
   static const transparent = Color(0x00000000);
 
   // Tahta
-  static const cell = Color(0x1FFFFFFF);
-  static const cellAlt = Color(0x14FFFFFF);
-  static const select = goldLight;
-  static const generatorDim = Color(0x99000000);
-  static const badge = goldDark;
-  static const badgeText = Color(0xFFFFF3B8);
-  static const generatorBase = [
-    Color(0xFF8A6A1F),
-    Color(0xFFF7E08A),
-    Color(0xFFB8901E),
-  ];
-  static const generatorBaseStops = [0.0, 0.5, 1.0];
+  static const cell = _zinc900;
+  static const cellAlt = _zinc850;
+  static const select = _amber;
+  static const generatorDim = Color(0xB309090B);
+  static const badge = _zinc950;
+  static const badgeText = _amber;
+  static const generatorBase = [_amberDark, _amber, _amberLight];
+  static const generatorBaseStops = [0.0, 0.6, 1.0];
 
+  /// Vurgu: butonlar, başlık yazısı, aktif durumlar.
   static const gold = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      Color(0xFF8A6A1F),
-      Color(0xFFF7E08A),
-      Color(0xFFC9A227),
-      Color(0xFFFFF3B8),
-      Color(0xFFB8901E),
-    ],
+    colors: [_amber, Color(0xFFFBBF24)],
   );
 
-  static const silver = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [
-      Color(0xFF6F7580),
-      Color(0xFFF4F6F9),
-      Color(0xFFA9AFB9),
-      Color(0xFFFFFFFF),
-      Color(0xFF8C929C),
-    ],
-  );
+  /// Pasif buton.
+  static const silver = LinearGradient(colors: [_zinc700, _zinc700]);
 
   static const background = LinearGradient(
     begin: Alignment.topCenter,
@@ -62,11 +58,7 @@ class Palette {
     colors: [bg, bg2],
   );
 
-  static const panel = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [panelTop, panelBottom],
-  );
+  static const panel = LinearGradient(colors: [panelTop, panelBottom]);
 
   /// Yarım onarılmış yapı için soluk renk matrisi.
   static const halfGreyMatrix = <double>[

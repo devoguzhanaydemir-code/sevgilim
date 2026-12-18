@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sana Özel</title>
+<title>Oyun Salonu</title>
+<meta name="description" content="Tarayıcıda oynanan küçük, özenli oyunlar.">
+<meta name="theme-color" content="#09090b">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <header class="site-header">
     <nav class="container nav">
-      <a class="brand metal-gold" href="index.html">Sana Özel</a>
+      <a class="brand" href="./"><span class="brand-mark"></span>Oyun Salonu</a>
       <div class="tabs">
         <a class="tab" href="oyunlar.html">Oyunlar</a>
       </div>
@@ -18,13 +20,45 @@
 
   <main class="container">
     <section class="hero">
-      <h1 class="metal-gold">Sana Özel 💛</h1>
-      <p>Küçük bir köşe. Yukarıdan bir sekme seç.</p>
+      <span class="eyebrow">Yeni oyun: Sahil Kasabası</span>
+      <h1>Tarayıcıda oyna,<br><span class="accent">kurulum yok.</span></h1>
+      <p>Telefonda ve bilgisayarda çalışan küçük, özenli oyunlar. İlerlemen cihazında saklanır.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="oyunlar/sahil-kasabasi/">Sahil Kasabası'nı oyna</a>
+        <a class="btn btn-ghost" href="oyunlar.html">Tüm oyunlar</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Öne çıkan</h2>
+          <p>En son eklenen oyun</p>
+        </div>
+      </div>
+      <a class="featured" href="oyunlar/sahil-kasabasi/">
+        <div class="cover" aria-hidden="true">
+          <img class="c-palm" src="img/sahil-kasabasi/tile_71.png" alt="">
+          <img class="c-fish1" src="img/sahil-kasabasi/fish_5.png" alt="">
+          <img class="c-fish2" src="img/sahil-kasabasi/fish_3.png" alt="">
+          <img class="c-tool" src="img/sahil-kasabasi/tool_3.png" alt="">
+          <img class="c-cafe" src="img/sahil-kasabasi/cafe_4.png" alt="">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag yeni">Yeni</span><span class="tag">Birleştirme</span><span class="tag">Bulmaca</span></div>
+          <h3>Sahil Kasabası</h3>
+          <p>Aynı eşyaları birleştirip daha değerlilerini yap, müşterilerin siparişlerini teslim et, kazandığın yıldızlarla sahil kasabasını yeniden kur.</p>
+          <div><span class="btn btn-primary">Oyna</span></div>
+        </div>
+      </a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container"><span class="metal-rose">— Oğuzhan</span></div>
+    <div class="container">
+      <span>© 2026 Oyun Salonu</span>
+      <a href="licenses/kenney_generic-items.txt">Görseller ve sesler: Kenney (CC0)</a>
+    </div>
   </footer>
 </body>
 </html>
