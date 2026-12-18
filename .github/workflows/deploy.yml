@@ -20,26 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      # Eksik web dosyalarını (index.html, ikonlar) oluşturur; mevcut kodu ezmez
-      - run: flutter create --platforms web --project-name sevgilim .
-      - run: flutter pub get
-      - run: flutter build web --release --base-href "/${{ github.event.repository.name }}/oyun/"
-
-      # Flutter uygulamasi /oyun/ altina, statik sayfalar koke
-      - run: |
-          mv build/web build/app
-          mkdir -p build/web
-          mv build/app build/web/oyun
-          cp -r static/. build/web/
-
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build/web
+          path: static
 
   deploy:
     needs: build
