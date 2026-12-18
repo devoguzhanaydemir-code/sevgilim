@@ -19,6 +19,10 @@ class VisualConfig {
   static const double cooldownFont = 0.22;
   static const double spawnStartScale = 0.4;
 
+  // Eşya konturu ve gölgesi (açık zeminde okunurluk)
+  static const double itemOutlineWidth = 0.022;
+  static const double itemShadowOffset = 0.035;
+
   // Girdi
   static const double dragTapSlop = 6;
   static const int dragPriority = 100;

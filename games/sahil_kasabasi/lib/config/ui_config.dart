@@ -46,6 +46,12 @@ class UiConfig {
   static const double buildingPicture = 64;
   static const double waterTileScale = 4;
 
+  // İkon konturu: ikon boyuna oran, piksel alt/üst sınırı
+  static const double iconOutlineRatio = 0.03;
+  static const double iconOutlineMin = 0.8;
+  static const double iconOutlineMax = 1.6;
+  static const double iconShadowFactor = 1.6;
+
   // Bölümler
   static const double infoBarHeight = 40;
 }

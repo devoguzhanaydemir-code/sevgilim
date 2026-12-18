@@ -39,6 +39,18 @@ class PieceComponent extends PositionComponent
   static final _genBase = Paint();
   static final _dim = Paint()..color = Palette.generatorDim;
   static final _badge = Paint()..color = Palette.badge;
+  static final _outlinePaint = Paint()
+    ..colorFilter = const ColorFilter.mode(
+      Palette.itemOutline,
+      BlendMode.srcIn,
+    );
+  static final _shadowPaint = Paint()
+    ..colorFilter = const ColorFilter.mode(Palette.itemShadow, BlendMode.srcIn);
+
+  /// Kontur için 8 yön (birim uzunlukta).
+  static final _outlineDirections = [
+    for (var i = 0; i < 8; i++) Vector2(cos(i * pi / 4), sin(i * pi / 4)),
+  ];
 
   bool get isGenerator => _generatorId != null;
   GameState get _state => board.state;
@@ -86,17 +98,34 @@ class PieceComponent extends PositionComponent
     }
   }
 
-  /// Görseli en-boy oranını koruyarak kutuya sığdırır.
+  /// Görseli en-boy oranını koruyarak kutuya sığdırır. Önce gölge, sonra
+  /// koyu kontur (silüet 8 yöne kaydırılır), en üstte görselin kendisi:
+  /// açık renkli eşyalar da açık zeminde okunur.
   void _renderSprite(Canvas canvas, Offset center, double box) {
     final src = _sprite.srcSize;
     final k = min(box / src.x, box / src.y);
-    final w = src.x * k;
-    final h = src.y * k;
+    final drawSize = Vector2(src.x * k, src.y * k);
+    final origin = Vector2(
+      center.dx - drawSize.x / 2,
+      center.dy - drawSize.y / 2,
+    );
+
     _sprite.render(
       canvas,
-      position: Vector2(center.dx - w / 2, center.dy - h / 2),
-      size: Vector2(w, h),
+      position: origin + Vector2(0, size.x * VisualConfig.itemShadowOffset),
+      size: drawSize,
+      overridePaint: _shadowPaint,
     );
+    final o = size.x * VisualConfig.itemOutlineWidth;
+    for (final d in _outlineDirections) {
+      _sprite.render(
+        canvas,
+        position: origin + d * o,
+        size: drawSize,
+        overridePaint: _outlinePaint,
+      );
+    }
+    _sprite.render(canvas, position: origin, size: drawSize);
   }
 
   void _renderGeneratorStatus(

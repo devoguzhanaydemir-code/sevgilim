@@ -141,23 +141,68 @@ class AccentButton extends StatelessWidget {
   }
 }
 
-/// Asset görselini kutuya sığdırarak gösterir.
+/// Asset görselini kutuya sığdırarak gösterir. [outlined] açıkken
+/// tahtadaki taşlar gibi koyu kontur + gölge alır: açık renkli ikonlar
+/// açık zeminde kaybolmaz.
 class AssetIcon extends StatelessWidget {
-  const AssetIcon(this.path, {super.key, required this.size});
+  const AssetIcon(
+    this.path, {
+    super.key,
+    required this.size,
+    this.outlined = true,
+  });
 
   final String path;
   final double size;
+  final bool outlined;
 
-  @override
-  Widget build(BuildContext context) => SizedBox(
+  static const _directions = [
+    Offset(1, 0),
+    Offset(0.7071, 0.7071),
+    Offset(0, 1),
+    Offset(-0.7071, 0.7071),
+    Offset(-1, 0),
+    Offset(-0.7071, -0.7071),
+    Offset(0, -1),
+    Offset(0.7071, -0.7071),
+  ];
+
+  Widget _image([Color? tint]) => Image.asset(
+    path,
     width: size,
     height: size,
-    child: Image.asset(
-      path,
-      fit: BoxFit.contain,
-      filterQuality: FilterQuality.medium,
-    ),
+    fit: BoxFit.contain,
+    filterQuality: FilterQuality.medium,
+    color: tint,
+    colorBlendMode: tint == null ? null : BlendMode.srcIn,
   );
+
+  @override
+  Widget build(BuildContext context) {
+    if (!outlined) return SizedBox.square(dimension: size, child: _image());
+    final o = (size * UiConfig.iconOutlineRatio).clamp(
+      UiConfig.iconOutlineMin,
+      UiConfig.iconOutlineMax,
+    );
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Transform.translate(
+            offset: Offset(0, o * UiConfig.iconShadowFactor),
+            child: _image(Palette.itemShadow),
+          ),
+          for (final d in _directions)
+            Transform.translate(
+              offset: d * o,
+              child: _image(Palette.itemOutline),
+            ),
+          _image(),
+        ],
+      ),
+    );
+  }
 }
 
 /// İkon + sayı rozeti (para, yıldız).

@@ -46,6 +46,10 @@ class Palette {
   static const generatorBase = [_sandLight, _sand, _sandDark];
   static const generatorBaseStops = [0.0, 0.55, 1.0];
 
+  // Eşya ikonları: her renk her zeminde okunsun diye kontur + gölge
+  static const itemOutline = Color(0xD90F1B2D);
+  static const itemShadow = Color(0x330F1B2D);
+
   // Gradyanlar
   static const accentGradient = LinearGradient(
     begin: Alignment.topLeft,
