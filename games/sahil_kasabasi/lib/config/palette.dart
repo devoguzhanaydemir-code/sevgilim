@@ -37,9 +37,12 @@ class Palette {
   static const borderActive = _sea;
 
   // Tahta
-  static const cell = Color(0xFFE4ECF2);
-  static const cellAlt = Color(0xFFDAE5EC);
-  static const select = _sea;
+  // Tahta: koyu-orta deniz tonu. Açık renkli eşyalar (gri balık, beyaz
+  // alet, cam bardak) açık zeminde kayboluyordu; koyu zeminde öne çıkar.
+  static const boardBg = Color(0xFF155A6B);
+  static const cell = Color(0xFF1F7187);
+  static const cellAlt = Color(0xFF1A6679);
+  static const select = _sand;
   static const generatorDim = Color(0x990F1B2D);
   static const badge = _ink;
   static const badgeText = _white;
@@ -47,8 +50,8 @@ class Palette {
   static const generatorBaseStops = [0.0, 0.55, 1.0];
 
   // Eşya ikonları: her renk her zeminde okunsun diye kontur + gölge
-  static const itemOutline = Color(0xD90F1B2D);
-  static const itemShadow = Color(0x330F1B2D);
+  static const itemOutline = Color(0xF20B1422);
+  static const itemShadow = Color(0x590B1422);
 
   // Gradyanlar
   static const accentGradient = LinearGradient(

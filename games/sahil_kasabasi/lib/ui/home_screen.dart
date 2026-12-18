@@ -81,8 +81,19 @@ class _HomeScreenState extends State<HomeScreen> {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.all(UiConfig.boardPadding),
-            child: SurfacePanel(
+            child: Container(
               padding: const EdgeInsets.all(UiConfig.boardPadding),
+              decoration: BoxDecoration(
+                color: Palette.boardBg,
+                borderRadius: BorderRadius.circular(UiConfig.panelRadius),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Palette.shadow,
+                    blurRadius: UiConfig.panelShadowBlur,
+                    offset: Offset(0, UiConfig.panelShadowY),
+                  ),
+                ],
+              ),
               child: GameWidget(game: _game),
             ),
           ),

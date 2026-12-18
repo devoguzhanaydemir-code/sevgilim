@@ -20,8 +20,8 @@ class VisualConfig {
   static const double spawnStartScale = 0.4;
 
   // Eşya konturu ve gölgesi (açık zeminde okunurluk)
-  static const double itemOutlineWidth = 0.022;
-  static const double itemShadowOffset = 0.035;
+  static const double itemOutlineWidth = 0.03;
+  static const double itemShadowOffset = 0.045;
 
   // Girdi
   static const double dragTapSlop = 6;

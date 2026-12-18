@@ -87,7 +87,7 @@ class _LevelMeter extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: state.xp / state.xpToNext,
                   minHeight: UiConfig.levelBarHeight,
-                  backgroundColor: Palette.cell,
+                  backgroundColor: Palette.surfaceAlt,
                   color: Palette.accent,
                 ),
               ),
